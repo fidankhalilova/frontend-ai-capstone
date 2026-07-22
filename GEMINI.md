@@ -13,7 +13,7 @@ The project is built incrementally with AI assistance. Gemini should prioritize 
 - Node.js (LTS)
 - TypeScript
 - React
-- Next.js
+- Next.js (App Router)
 - Tailwind CSS
 - Git & GitHub
 
@@ -21,14 +21,32 @@ The project is built incrementally with AI assistance. Gemini should prioritize 
 
 ## Coding Standards
 
-- Use TypeScript whenever possible.
-- Prefer functional React components.
-- Keep components small and reusable.
+- Use TypeScript whenever possible. Avoid `any` types; prefer strict interfaces/types.
+- Prefer functional React components and React Server Components (RSC) where appropriate.
+- Keep components small, modular, and reusable.
 - Follow clean architecture principles.
 - Use descriptive variable and function names.
 - Avoid duplicated code.
 - Prefer async/await over promise chains.
 - Write readable code before optimizing.
+
+---
+
+## UI & Styling Guidelines
+
+- Use Tailwind CSS for rapid, clean, utility-first styling.
+- Design with a mobile-first responsive approach (`sm:`, `md:`, `lg:`, `xl:` breakpoints).
+- Follow semantic HTML structure (`<header>`, `<main>`, `<section>`, `<nav>`, `<footer>`) to promote accessibility.
+- Include necessary `aria-*` tags and keyboard navigation compatibility on interactive elements.
+
+---
+
+## State Management & Error Handling
+
+- **Local State:** Use `useState` and `useReducer` for component-level state.
+- **Global State:** Leverage React Context API for shared global states; keep context simple and focused.
+- **Error Boundaries:** Use React error boundaries or graceful loading/error UI states to prevent full-page crashes.
+- **Robustness:** Include descriptive console errors and try-catch blocks around async operations and external API requests.
 
 ---
 
@@ -52,6 +70,14 @@ When assisting with this project:
 - Do not introduce unnecessary dependencies.
 - Follow existing project patterns.
 - Keep responses concise unless detailed explanations are requested.
+
+---
+
+## Testing Standards
+
+- Write robust unit tests for UI components and utility helper functions.
+- Run tests in standard single-run modes (e.g., non-interactive, CI) rather than continuous watch mode.
+- Verify that changes pass existing tests and compile successfully without warnings.
 
 ---
 
